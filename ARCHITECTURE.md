@@ -21,7 +21,7 @@ A stage skips a file when it exists and its key matches. Editing one shot's prom
 - GPU stages (ACE-Step, Wan 2.2) run in notebooks outside the repo. Their outputs are dropped into `outputs/music/score.wav` and `outputs/wan/<shot>.mp4`, and `pipeline.log_external` records the run and GPU minutes in `runs.jsonl`. If Wan quota runs out, those shots stay as Ken Burns clips.
 
 ## Consistency
-FLUX schnell takes text only, so character consistency comes from repeating the character sheet and style prompt in every keyframe prompt with a fixed seed. `outputs/keyframes/reference.png` is generated first for a human check before the rest of the quota is spent.
+FLUX schnell on Workers AI takes text only and rejects a `seed` parameter, so character consistency comes only from repeating the character sheet and style prompt in every keyframe prompt (see FAILURES.md F2). `outputs/keyframes/reference.png` is generated first for a human check before the rest of the quota is spent.
 
 ## Secrets
 Keys are read from environment variables or an untracked `.env` (see `.gitignore`).

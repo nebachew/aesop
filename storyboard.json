@@ -1,8 +1,8 @@
 {
   "title": "The Lion and the Mouse",
   "language": {"code": "am", "name": "Amharic"},
-  "audience": "DRAFT, edit me: Ethiopian parents and children watching together on a phone (Telegram, YouTube Shorts). They should finish feeling that a small kindness is never wasted.",
-  "intent": "DRAFT, edit me: retell Aesop's fable in Amharic as a 70-second illustrated short that a child can follow and a parent wants to forward.",
+  "audience": "Ethiopian parents and children watching together on a phone (Telegram, YouTube Shorts). They should finish feeling that a small kindness is never wasted.",
+  "intent": "Retell Aesop's fable in Amharic as a 70-second illustrated short that a child can follow and a parent wants to forward.",
   "seed": 42,
   "style": {
     "style_prompt": "warm hand-painted storybook illustration, soft paper grain, golden savanna-forest light, earthy ochre and deep green palette",

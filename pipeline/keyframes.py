@@ -1,8 +1,8 @@
 """Stage: keyframes. FLUX on Cloudflare Workers AI, cached by hash of (model, full prompt, seed).
 
-FLUX schnell takes text only, so consistency comes from repeating style_prompt + character_sheet in every
-prompt with a fixed seed. reference.png is generated first so a human can check the character before the
-rest is spent, and so an image-conditioned model can use it later.
+FLUX schnell on Workers AI takes text only and rejects a seed parameter (HTTP 400). Consistency comes
+from repeating style_prompt + character_sheet in every prompt. reference.png is generated first so a
+human can check the character before the rest of the quota is spent.
 """
 import base64
 import sys
@@ -12,7 +12,10 @@ from . import common as c
 
 
 def _generate(url, headers, prompt, seed, steps):
-    r = c.post_json(url, headers, {"prompt": prompt, "steps": steps, "seed": seed})
+    body = {"prompt": prompt, "steps": steps}
+    if seed is not None:  # flux-1-schnell on Workers AI rejects "seed" (HTTP 400, code 5006)
+        body["seed"] = seed
+    r = c.post_json(url, headers, body)
     if r.headers.get("content-type", "").startswith("image/"):
         return r.content
     data = r.json()
@@ -28,7 +31,8 @@ def main() -> None:
     token = c.env("CLOUDFLARE_API_TOKEN", required=True)
     model = c.env("KEYFRAME_MODEL", "@cf/black-forest-labs/flux-1-schnell")
     steps = int(c.env("KEYFRAME_STEPS", "4"))
-    seed = sb["seed"]
+    # Set KEYFRAME_SEND_SEED=1 only for a model that accepts a seed (schnell does not).
+    seed = sb["seed"] if c.env("KEYFRAME_SEND_SEED", "0") == "1" else None
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
     headers = {"Authorization": f"Bearer {token}"}
     outdir = c.OUT / "keyframes"

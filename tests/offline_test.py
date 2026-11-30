@@ -71,8 +71,7 @@ new = [r for r in lines() if r["stage"] == "shots"][n0:]
 assert sorted(r["shot"] for r in new) == ["shot_03", "shot_03"], new
 print("OK: both ratios render, re-run is cached, one changed keyframe regenerates only its shot")
 
-assemble.sys.argv = ["assemble", "--radio"]
-assemble.main()
+assemble.main(radio=True)
 assert (c.OUT / "final" / "radio_cut.mp4").exists()
 print("OK: radio cut")
 sys.exit(0)

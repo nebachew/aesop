@@ -61,7 +61,10 @@ def end_card(sb: dict, w: int, h: int, tag: str):
 
     def font(size):
         for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-                  "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf", "Arial.ttf"):
+                  "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+                  "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                  "/Library/Fonts/Arial Bold.ttf",
+                  "DejaVuSans-Bold.ttf", "Arial.ttf"):
             try:
                 return ImageFont.truetype(f, size)
             except OSError:
@@ -78,14 +81,16 @@ def end_card(sb: dict, w: int, h: int, tag: str):
     return p
 
 
-def main() -> None:
+def main(radio: bool | None = None) -> None:
+    if radio is None:
+        radio = "--radio" in sys.argv
     sb = c.load_storyboard()
     durs = [c.shot_duration(s) for s in sb["shots"]]
     mix, total, _ = build_mix(sb, durs)
     final = c.OUT / "final"
     final.mkdir(parents=True, exist_ok=True)
 
-    if "--radio" in sys.argv:
+    if radio:
         out = final / "radio_cut.mp4"
         c.ffmpeg(["-f", "lavfi", "-i", "color=c=black:s=1280x720:r=30", "-i", mix, "-t", total,
                   "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", out],

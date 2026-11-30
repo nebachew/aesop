@@ -25,7 +25,10 @@ def main() -> None:
     for name in order:
         print(f"\n=== {name} ===")
         t = time.time()
-        STAGES[name].main()
+        if name == "assemble" and radio:
+            assemble.main(radio=True)
+        else:
+            STAGES[name].main()
         print(f"=== {name} done in {time.time() - t:.1f}s ===")
 
 

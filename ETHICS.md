@@ -26,4 +26,4 @@ Only storyboard prompts and Amharic narration lines (a public-domain fable). No 
 - End card shows "Made with AI" plus `end_card_text` from the storyboard on both exports.
 - Platform AI / altered-content label switched on when posting.
 - SynthID / C2PA metadata left intact where the providers add it.
-- Style prompts describe qualities (warm, grainy, hand-painted) and do not name a living artist.
+- Style prompts describe qualities (black ink, bold contour lines, cross-hatching, white paper) and do not name a living artist. The look was chosen from a reference pen-and-ink drawing of a fox and crow, but that image is not fed to any model and is not copied; the prompts describe technique only.

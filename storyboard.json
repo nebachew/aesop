@@ -5,15 +5,15 @@
   "intent": "Retell Aesop's fable in Amharic as a 70-second illustrated short that a child can follow and a parent wants to forward.",
   "seed": 42,
   "style": {
-    "style_prompt": "warm hand-painted storybook illustration, soft paper grain, golden savanna-forest light, earthy ochre and deep green palette",
-    "character_sheet": "a large golden lion with a thick dark-brown mane and kind amber eyes, and a tiny grey mouse with big round pink-lined ears and a long thin tail"
+    "style_prompt": "monochrome black ink pen-and-ink illustration on plain white paper, bold confident contour lines, large solid black fills, fine cross-hatching for fur and shadow, high contrast, pure black and white only, flat white background with sparse ground lines, woodcut-style naturalistic animal drawing",
+    "character_sheet": "a large male lion with a huge shaggy mane of dense black ink strokes, a jagged scar across the bridge of his nose and a tufted tail, and a tiny mouse with oversized round ears, a notch in the left ear and a long thin curling tail"
   },
   "voice": "Kore",
   "music": {"prompt": "gentle acoustic storybook score, soft kebero drum and warm strings, light and hopeful, instrumental, 80 bpm"},
   "end_card_text": "Images, narration and music generated with AI models",
   "shots": [
     {"id": "shot_01", "reason": "Establish the forest and the sleeping lion, calm opening", "duration": 8, "motion": "zoom_in",
-     "image_prompt": "a great lion asleep in a sunlit forest clearing, head resting on his paws",
+     "image_prompt": "a great lion asleep in a forest clearing, head resting on his paws, tree trunks as bold black silhouettes",
      "narration": "በአንድ ጫካ ውስጥ አንድ ታላቅ አንበሳ ጭንቅላቱን በመዳፎቹ ላይ አሳርፎ ተኝቶ ነበር።",
      "subtitle_en": "In a forest, a great Lion lay asleep, his head resting on his paws."},
     {"id": "shot_02", "reason": "The accident that starts the story, small scale vs large", "duration": 8, "motion": "pan_right",
@@ -41,7 +41,7 @@
      "narration": "አይጧ ድምፁን አውቃ ሮጠች፤ ገመዱን ነከሰች፤ ገመዱም ተበጠሰ፤ አንበሳውም ነፃ ወጣ።",
      "subtitle_en": "The Mouse knew the voice, gnawed the rope until it parted, and the Lion was free."},
     {"id": "shot_08", "reason": "Land the moral in a warm, quiet image", "duration": 8, "motion": "zoom_out",
-     "image_prompt": "the lion and the mouse side by side at sunset, the mouse sitting on the lion's paw",
+     "image_prompt": "the lion and the mouse side by side beneath a large tree, the mouse sitting on the lion's paw, a big plain white sun disc outlined in black behind them",
      "narration": "ትንሽ አይጥ እንኳ አንበሳን መርዳት ትችላለች። ደግነት መቼም አይባክንም።",
      "subtitle_en": "Even a Mouse can help a Lion. A kindness is never wasted."}
   ]

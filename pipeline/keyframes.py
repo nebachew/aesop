@@ -3,6 +3,10 @@
 FLUX schnell on Workers AI takes text only and rejects a seed parameter (HTTP 400). Consistency comes
 from repeating style_prompt + character_sheet in every prompt. reference.png is generated first so a
 human can check the character before the rest of the quota is spent.
+
+The request body sends only prompt, steps and (optionally) seed, so there is no negative prompt. The
+black-and-white ink look is therefore stated positively in style_prompt, and colour or lighting words
+(golden, sunset, amber) are kept out of character_sheet and image_prompt because they pull colour in.
 """
 import base64
 import sys

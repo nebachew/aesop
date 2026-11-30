@@ -108,7 +108,12 @@ def main(radio: bool | None = None) -> None:
         lst = build / f"concat_{tag}.txt"
         lst.write_text("".join(f"file '{p.resolve()}'\n" for p in clips), encoding="utf-8")
         margin = 90 if tag == "v" else 40
-        style = f"FontName=DejaVu Sans,FontSize=18,Outline=2,Shadow=0,Alignment=2,MarginV={margin}"
+        # The keyframes are black ink on white paper, so plain white text with a thin outline can vanish.
+        # BorderStyle=3 draws an opaque dark box behind the text (libass takes the box colour from
+        # OutlineColour), which stays readable over both white paper and solid black fills.
+        # Alpha 00 = fully opaque. A translucent box would render grey and double up where lines overlap.
+        style = ("FontName=DejaVu Sans,FontSize=13,BorderStyle=3,Outline=3,Shadow=0,Alignment=2,"
+                 f"PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H00000000,MarginV={margin}")
         main_mp4 = build / f"main_{tag}.mp4"
         c.ffmpeg(["-f", "concat", "-safe", 0, "-i", lst, "-i", mix,
                   "-vf", f"subtitles=subs.srt:force_style='{style}'",
